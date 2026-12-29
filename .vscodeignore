@@ -1,0 +1,9 @@
+.vscode/**
+src/**
+webview/**
+node_modules/**
+examples/**
+tsconfig.json
+esbuild.mjs
+.gitignore
+*.vsix

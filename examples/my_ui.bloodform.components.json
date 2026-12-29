@@ -1,0 +1,21 @@
+{
+  "library": "MyUI",
+  "components": [
+    {
+      "id": "my_ui.my_component",
+      "label": "My Component",
+      "call": "my_ui.my_component",
+      "description": "Describe your custom Blood UI component here",
+      "isContainer": false,
+      "takesKey": true,
+      "previewKind": "box",
+      "props": [
+        {
+          "name": "label",
+          "type": "str",
+          "default": "Hello"
+        }
+      ]
+    }
+  ]
+}

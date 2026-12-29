@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "namespace": "app",
+  "formName": "main_menu",
+  "window": {
+    "title": "BloodForm Menu",
+    "width": 640,
+    "height": 420,
+    "theme": "dark"
+  },
+  "stateFields": [
+    {
+      "name": "enabled",
+      "type": "bool",
+      "defaultValue": "true"
+    }
+  ],
+  "messages": [
+    { "name": "ToggleEnabled" },
+    { "name": "StartClicked" },
+    { "name": "QuitClicked" }
+  ],
+  "root": {
+    "id": "n_root",
+    "kind": "col",
+    "key": "root",
+    "box": {
+      "w": { "kind": "fill" },
+      "h": { "kind": "fill" },
+      "gap": 16,
+      "pad": { "top": 24, "right": 24, "bottom": 24, "left": 24 }
+    },
+    "style": {
+      "bg": { "hex": "#14161d", "alpha": 1 }
+    },
+    "children": [
+      {
+        "id": "n_title",
+        "kind": "label",
+        "key": "title",
+        "box": {},
+        "style": {
+          "fontSize": 22,
+          "fontFace": 2,
+          "color": { "hex": "#f4f4f8", "alpha": 1 }
+        },
+        "text": "BloodForm Menu",
+        "children": []
+      },
+      {
+        "id": "n_card",
+        "kind": "col",
+        "key": "card",
+        "box": {
+          "w": { "kind": "fill" },
+          "h": { "kind": "hug" },
+          "gap": 12,
+          "pad": { "top": 16, "right": 16, "bottom": 16, "left": 16 }
+        },
+        "style": {
+          "bg": { "hex": "#1d202b", "alpha": 1 },
+          "border": { "hex": "#2f3447", "alpha": 1 },
+          "borderW": 1,
+          "radius": 10
+        },
+        "children": [
+          {
+            "id": "n_switch",
+            "kind": "switch",
+            "key": "dark_toggle",
+            "box": {},
+            "style": {},
+            "text": "Enable option",
+            "stateBinding": "enabled",
+            "onClickMsg": "ToggleEnabled",
+            "children": []
+          },
+          {
+            "id": "n_actions",
+            "kind": "row",
+            "key": "actions",
+            "box": {
+              "w": { "kind": "fill" },
+              "h": { "kind": "hug" },
+              "gap": 10,
+              "align": "Center"
+            },
+            "style": {},
+            "children": [
+              {
+                "id": "n_start",
+                "kind": "button",
+                "key": "start_btn",
+                "box": {},
+                "style": {
+                  "bg": { "hex": "#b91c1c", "alpha": 1 },
+                  "hoverBg": { "hex": "#dc2626", "alpha": 1 },
+                  "color": { "hex": "#ffffff", "alpha": 1 },
+                  "radius": 6
+                },
+                "text": "Start",
+                "onClickMsg": "StartClicked",
+                "children": []
+              },
+              {
+                "id": "n_quit",
+                "kind": "button",
+                "key": "quit_btn",
+                "box": {},
+                "style": {
+                  "bg": { "hex": "#2a2e3d", "alpha": 1 },
+                  "hoverBg": { "hex": "#383d52", "alpha": 1 },
+                  "color": { "hex": "#e5e7eb", "alpha": 1 },
+                  "radius": 6
+                },
+                "text": "Quit",
+                "onClickMsg": "QuitClicked",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

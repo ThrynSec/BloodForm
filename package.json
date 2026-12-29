@@ -1,0 +1,97 @@
+{
+  "name": "bloodform",
+  "displayName": "BloodForm",
+  "description": "Visual UI builder for Blood pkg/ui inside VS Code",
+  "version": "0.1.0",
+  "publisher": "bloodform",
+  "icon": "assets/icon.png",
+  "license": "MIT",
+  "keywords": [
+    "blood",
+    "ui",
+    "gui",
+    "designer",
+    "visual-builder",
+    "winforms"
+  ],
+  "galleryBanner": {
+    "color": "#14161d",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onCustomEditor:bloodform.editor",
+    "onCommand:bloodform.newForm",
+    "onCommand:bloodform.newApp",
+    "onCommand:bloodform.generateCode"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "bloodform.editor",
+        "displayName": "BloodForm Designer",
+        "selector": [
+          {
+            "filenamePattern": "*.bform.json"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "bloodform.newForm",
+        "title": "BloodForm: New Form"
+      },
+      {
+        "command": "bloodform.newApp",
+        "title": "BloodForm: New App (with package.blood)"
+      },
+      {
+        "command": "bloodform.generateCode",
+        "title": "BloodForm: Generate Blood Code"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "bloodform.newForm",
+          "group": "navigation"
+        },
+        {
+          "command": "bloodform.newApp",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "npm run build:ext && npm run build:webview",
+    "build:ext": "node esbuild.mjs",
+    "build:webview": "vite build --config webview/vite.config.ts",
+    "watch:ext": "node esbuild.mjs --watch",
+    "watch:webview": "vite build --config webview/vite.config.ts --watch",
+    "typecheck": "tsc --noEmit && vue-tsc --noEmit -p webview/tsconfig.json",
+    "test": "vitest run",
+    "package": "npm run build && npx @vscode/vsce package --no-dependencies",
+    "publish": "npm run build && npx @vscode/vsce publish --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.90.0",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6",
+    "vitest": "^2.1.8",
+    "vue": "^3.5.13",
+    "vue-tsc": "^2.1.10"
+  }
+}

@@ -1,0 +1,17 @@
+namespace app
+
+@derive(Copy) pub struct State {
+    enabled: bool = true
+}
+
+fn on(mut s: State, move msg: MainMenuMsg, mut cmds: ui.Cmds<MainMenuMsg>) {
+    match move msg {
+        MainMenuMsg.ToggleEnabled => {}
+        MainMenuMsg.StartClicked => {}
+        MainMenuMsg.QuitClicked => cmds.quit()
+    }
+}
+
+pub fn main() -> u8 {
+    provide { ui.WindowHost } { ui.app.run("BloodForm Menu", 640.0, 420.0, State {}, draw_main_menu, on) }
+}

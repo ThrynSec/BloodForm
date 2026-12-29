@@ -1,0 +1,98 @@
+{
+  "library": "SerumUI",
+  "components": [
+    {
+      "id": "serum.button",
+      "label": "Serum Button",
+      "call": "serum.button",
+      "description": "Styled action button with SerumUI variants",
+      "isContainer": false,
+      "takesKey": true,
+      "previewKind": "button",
+      "props": [
+        { "name": "label", "type": "str", "default": "Save Changes" },
+        {
+          "name": "variant",
+          "type": "expr",
+          "default": ".Primary",
+          "options": [".Primary", ".Secondary", ".Outline", ".Ghost", ".Destructive"]
+        },
+        { "name": "theme", "type": "theme", "default": ".Dark" },
+        { "name": "msg", "type": "msg", "default": "SerumButtonClicked" }
+      ]
+    },
+    {
+      "id": "serum.card",
+      "label": "Serum Card",
+      "call": "serum.card",
+      "description": "Elevated container card that accepts child controls",
+      "isContainer": true,
+      "takesKey": true,
+      "previewKind": "card",
+      "props": [
+        { "name": "title", "type": "str", "default": "Account Settings" },
+        {
+          "name": "tone",
+          "type": "expr",
+          "default": ".Elevated",
+          "options": [".Surface", ".Elevated", ".Muted"]
+        },
+        { "name": "theme", "type": "theme", "default": ".Dark" }
+      ]
+    },
+    {
+      "id": "serum.badge",
+      "label": "Serum Badge",
+      "call": "serum.badge",
+      "description": "Compact status pill / tag",
+      "isContainer": false,
+      "takesKey": true,
+      "previewKind": "badge",
+      "props": [
+        { "name": "text", "type": "str", "default": "Beta" },
+        {
+          "name": "tone",
+          "type": "expr",
+          "default": ".Accent",
+          "options": [".Neutral", ".Accent", ".Success", ".Warning", ".Danger"]
+        },
+        { "name": "theme", "type": "theme", "default": ".Dark" }
+      ]
+    },
+    {
+      "id": "serum.input",
+      "label": "Serum Input",
+      "call": "serum.input",
+      "description": "Styled single-line input bound to a State field",
+      "isContainer": false,
+      "takesKey": true,
+      "previewKind": "input",
+      "props": [
+        { "name": "placeholder", "type": "str", "default": "Enter email..." },
+        { "name": "value", "type": "str", "default": "" },
+        { "name": "theme", "type": "theme", "default": ".Dark" },
+        { "name": "on_change", "type": "msg", "default": "EmailChanged" }
+      ]
+    },
+    {
+      "id": "serum.alert",
+      "label": "Serum Alert",
+      "call": "serum.alert",
+      "description": "Callout banner for info, warning, or error messages",
+      "isContainer": false,
+      "takesKey": true,
+      "previewKind": "card",
+      "props": [
+        { "name": "title", "type": "str", "default": "Heads up!" },
+        { "name": "body", "type": "str", "default": "Your workspace changes will auto-save." },
+        {
+          "name": "kind",
+          "type": "expr",
+          "default": ".Info",
+          "options": [".Info", ".Success", ".Warning", ".Error"]
+        },
+        { "name": "theme", "type": "theme", "default": ".Dark" }
+      ]
+    }
+  ]
+}
