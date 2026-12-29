@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import * as path from 'node:path';
 import { BloodFormEditorProvider } from './editorProvider';
+import { BloodFormsTreeProvider } from './formsTreeProvider';
 import { createDefaultForm, toKebabCase, toSnakeCase } from '../shared/schema';
 import {
   generateHandlerBlood,
@@ -8,6 +9,7 @@ import {
   generateTestsBlood,
   generateViewBlood,
 } from '../shared/codegen';
+import { importBloodToForm } from '../shared/bloodImporter';
 
 async function resolveTargetFolder(targetUri?: vscode.Uri): Promise<string | undefined> {
   if (targetUri) {
@@ -21,6 +23,76 @@ async function resolveTargetFolder(targetUri?: vscode.Uri): Promise<string | und
 
 export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(BloodFormEditorProvider.register(context));
+
+  const formsTree = new BloodFormsTreeProvider();
+  context.subscriptions.push(
+    vscode.window.registerTreeDataProvider('bloodform.formsView', formsTree),
+  );
+
+  const formWatcher = vscode.workspace.createFileSystemWatcher('**/*.{bform.json,blood}');
+  formWatcher.onDidCreate(() => formsTree.refresh());
+  formWatcher.onDidDelete(() => formsTree.refresh());
+  formWatcher.onDidChange(() => formsTree.refresh());
+  context.subscriptions.push(formWatcher);
+
+  context.subscriptions.push(
+    vscode.commands.registerCommand('bloodform.refreshForms', () => {
+      formsTree.refresh();
+    }),
+  );
+
+  context.subscriptions.push(
+    vscode.commands.registerCommand('bloodform.importFromBlood', async (targetUri?: vscode.Uri) => {
+      let fileUri = targetUri;
+      if (!fileUri) {
+        const active = vscode.window.activeTextEditor?.document.uri;
+        if (active && active.fsPath.endsWith('.blood')) {
+          fileUri = active;
+        } else {
+          const picked = await vscode.window.showOpenDialog({
+            canSelectMany: false,
+            openLabel: 'Import Blood UI File',
+            filters: { 'Blood Source': ['blood'] },
+          });
+          fileUri = picked?.[0];
+        }
+      }
+      if (!fileUri) return;
+
+      try {
+        const bytes = await vscode.workspace.fs.readFile(fileUri);
+        const source = Buffer.from(bytes).toString('utf8');
+        const dir = path.dirname(fileUri.fsPath);
+        const stem = path.basename(fileUri.fsPath, '.blood').replace(/_view$/i, '');
+
+        // If sibling handler/view file exists, combine them so State/Msg/window metadata are also captured
+        let combined = source;
+        const siblingPath = fileUri.fsPath.endsWith('_view.blood')
+          ? path.join(dir, `${stem}.blood`)
+          : path.join(dir, `${stem}_view.blood`);
+        try {
+          const sibBytes = await vscode.workspace.fs.readFile(vscode.Uri.file(siblingPath));
+          combined = `${source}\n${Buffer.from(sibBytes).toString('utf8')}`;
+        } catch {
+          // Sibling not present, parse single file
+        }
+
+        const doc = importBloodToForm(combined, stem);
+        const outUri = vscode.Uri.file(path.join(dir, `${toSnakeCase(doc.formName)}.bform.json`));
+        await vscode.workspace.fs.writeFile(
+          outUri,
+          Buffer.from(JSON.stringify(doc, null, 2) + '\n', 'utf8'),
+        );
+        formsTree.refresh();
+        vscode.window.showInformationMessage(`Imported ${path.basename(fileUri.fsPath)} into ${path.basename(outUri.fsPath)}`);
+        await vscode.commands.executeCommand('vscode.openWith', outUri, BloodFormEditorProvider.viewType);
+      } catch (err) {
+        vscode.window.showErrorMessage(
+          `Failed to import Blood UI: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      }
+    }),
+  );
 
   context.subscriptions.push(
     vscode.commands.registerCommand('bloodform.newForm', async (targetUri?: vscode.Uri) => {

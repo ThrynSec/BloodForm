@@ -2,10 +2,14 @@
   "name": "bloodform",
   "displayName": "BloodForm",
   "description": "Visual UI builder for Blood pkg/ui inside VS Code",
-  "version": "0.1.0",
-  "publisher": "bloodform",
+  "version": "0.2.0",
+  "publisher": "AcorusDev-ThrynSec",
   "icon": "assets/icon.png",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ThrynSec/BloodForm.git"
+  },
   "keywords": [
     "blood",
     "ui",
@@ -27,8 +31,11 @@
   ],
   "activationEvents": [
     "onCustomEditor:bloodform.editor",
+    "onView:bloodform.formsView",
     "onCommand:bloodform.newForm",
     "onCommand:bloodform.newApp",
+    "onCommand:bloodform.importFromBlood",
+    "onCommand:bloodform.refreshForms",
     "onCommand:bloodform.generateCode"
   ],
   "main": "./dist/extension.js",
@@ -45,14 +52,32 @@
         "priority": "default"
       }
     ],
+    "views": {
+      "explorer": [
+        {
+          "id": "bloodform.formsView",
+          "name": "BloodForm Forms"
+        }
+      ]
+    },
     "commands": [
       {
         "command": "bloodform.newForm",
-        "title": "BloodForm: New Form"
+        "title": "BloodForm: New Form",
+        "icon": "$(add)"
       },
       {
         "command": "bloodform.newApp",
         "title": "BloodForm: New App (with package.blood)"
+      },
+      {
+        "command": "bloodform.importFromBlood",
+        "title": "BloodForm: Import from .blood"
+      },
+      {
+        "command": "bloodform.refreshForms",
+        "title": "Refresh BloodForm Forms",
+        "icon": "$(refresh)"
       },
       {
         "command": "bloodform.generateCode",
@@ -60,7 +85,24 @@
       }
     ],
     "menus": {
+      "view/title": [
+        {
+          "command": "bloodform.newForm",
+          "when": "view == bloodform.formsView",
+          "group": "navigation"
+        },
+        {
+          "command": "bloodform.refreshForms",
+          "when": "view == bloodform.formsView",
+          "group": "navigation"
+        }
+      ],
       "explorer/context": [
+        {
+          "command": "bloodform.importFromBlood",
+          "when": "resourceExtname == .blood",
+          "group": "navigation"
+        },
         {
           "command": "bloodform.newForm",
           "group": "navigation"

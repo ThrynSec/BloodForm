@@ -20,6 +20,7 @@ Press **F5** in VS Code to launch the Extension Development Host, then open `exa
 
 ## Features
 
+- **Workspace Form Scanner & Blood Importer:** The **BloodForm Forms** section in VS Code's Explorer lists all `*.bform.json` forms and detects premade Blood UI `*.blood` files. Click any detected `.blood` file (or right-click -> **BloodForm: Import from .blood**) to convert it into a visual form.
 - **WinForms-Style Toolbox & Canvas Drag-and-Drop:** Drag controls from the searchable Toolbox directly onto the Viewport or View Tree, reorder/reparent on canvas, and resize controls & the window frame with handles.
 - **Unsnap / Freeform Checkbox:** Toggle **Unsnap** on any container to freely drag children to any `(x, y)` position (emits `v.stack` + positioned `ui.Insets` wrappers in Blood).
 - **Direct Editing:** Double-click any text/button/toggle/switch/field/card/dialog on the canvas to edit inline, or use the quick-edit bar and Inspector color palette.
